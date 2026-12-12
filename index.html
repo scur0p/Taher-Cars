@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101820" />
+  <title>طاهر للسيارات</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+    :root{--ink:#17212b;--muted:#697581;--gold:#d6a84f;--paper:#f5f6f7;--white:#fff;--line:#e6e9ec}
+    *{box-sizing:border-box} body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink)}
+    button,input,textarea,select{font:inherit} button{cursor:pointer;border:0}
+    .topbar{height:76px;background:#101820;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(5%,calc((100% - 1160px)/2));position:sticky;top:0;z-index:5;box-shadow:0 3px 18px #0002}
+    .brand{font-size:23px;font-weight:800;letter-spacing:.2px}.brand span{color:var(--gold)}
+    .menu-btn{width:44px;height:44px;border-radius:12px;background:#ffffff12;color:white;font-size:25px;display:grid;place-items:center}
+    .hero{background:linear-gradient(110deg,#101820f2,#101820c9),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85') center/cover;min-height:330px;color:#fff;display:flex;align-items:center}
+    .hero-inner{width:min(1100px,90%);margin:auto;padding:55px 0}.eyebrow{color:var(--gold);font-weight:700;font-size:14px}.hero h1{font-size:clamp(32px,5vw,52px);margin:10px 0}.hero p{color:#e2e6e9;max-width:570px;line-height:2;margin:0 0 25px}
+    .gold-btn,.dark-btn,.outline-btn{padding:12px 21px;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}.gold-btn{background:var(--gold);color:#101820}.dark-btn{background:#101820;color:white}.outline-btn{border:1px solid #ffffff75;color:white;background:transparent}
+    main{width:min(1100px,90%);margin:45px auto 70px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:22px}.section-head h2{font-size:26px;margin:0}.section-head p{color:var(--muted);margin:5px 0 0;font-size:14px}
+    .search-wrap{display:flex;gap:10px;margin-bottom:24px}.search-wrap input{flex:1;min-width:0;background:white;border:1px solid var(--line);border-radius:12px;padding:14px 16px;outline:none}.search-wrap input:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d6a84f22}
+    .cars-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.car-card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 5px 20px #15202b08;display:flex;flex-direction:column}.car-photo{height:190px;background:#e8ebed;display:grid;place-items:center;color:#9aa3aa;overflow:hidden}.car-photo img{width:100%;height:100%;object-fit:cover}.car-info{padding:17px;display:flex;flex-direction:column;flex:1}.car-info h3{font-size:19px;margin:0 0 8px}.price{color:#a87922;font-size:18px;font-weight:800;margin-bottom:10px}.specs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.specs span{background:#f2f4f5;color:#59636d;padding:5px 9px;border-radius:7px;font-size:12px}.description{font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 15px}.card-actions{display:flex;gap:8px;margin-top:auto}.card-actions a{flex:1;font-size:13px;padding:10px 8px;border-radius:9px;text-align:center;text-decoration:none;font-weight:700}.call-link{background:#101820;color:white}.wa-link{background:#e8f5ed;color:#177644}
+    .empty{background:white;border:1px dashed #cbd1d6;border-radius:14px;padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}
+    footer{background:#101820;color:#d6dce1;text-align:center;padding:25px 15px;font-size:13px}footer strong{color:var(--gold)}
+    .overlay{position:fixed;inset:0;background:#0008;z-index:9;opacity:0;visibility:hidden;transition:.25s}.overlay.show{opacity:1;visibility:visible}.side-menu{position:fixed;z-index:10;right:0;top:0;height:100dvh;width:min(330px,86vw);background:#fff;padding:25px;transform:translateX(105%);transition:.28s;box-shadow:-10px 0 35px #0002}.side-menu.open{transform:translateX(0)}.side-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.side-head strong{font-size:21px}.close-btn{background:#f0f2f3;border-radius:9px;width:38px;height:38px;font-size:23px}.menu-item{display:flex;align-items:center;gap:12px;padding:14px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700;width:100%;background:white;text-align:right;margin:5px 0}.menu-item:hover{background:#f4f5f6}.menu-item .symbol{font-size:19px;width:25px;text-align:center}.menu-note{font-size:12px;color:var(--muted);line-height:1.8;margin-top:25px}
+    .modal-wrap{position:fixed;inset:0;background:#10182099;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.modal-wrap.show{display:flex}.modal{background:white;width:min(620px,100%);max-height:92dvh;overflow:auto;border-radius:18px;padding:25px;box-shadow:0 20px 70px #0003}.modal h2{margin:0 0 6px}.modal-sub{color:var(--muted);font-size:13px;margin:0 0 20px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}.field label{font-weight:700;font-size:13px}.field input,.field textarea,.field select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;outline:none;background:white}.field textarea{min-height:85px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.preview{height:155px;background:#f1f3f4;border:1px dashed #cbd1d6;border-radius:10px;display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:13px}.preview img{width:100%;height:100%;object-fit:contain}.modal-actions{display:flex;gap:10px;margin-top:18px}.modal-actions button{flex:1}.error{color:#c0392b;font-size:13px;min-height:20px;margin:8px 0}
+    @media(max-width:850px){.cars-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:580px){.topbar{height:66px;padding:0 5%}.brand{font-size:20px}.hero{min-height:300px}.hero-inner{padding:40px 0}.hero p{font-size:14px}.section-head{align-items:start;flex-direction:column}.cars-grid{grid-template-columns:1fr}.car-photo{height:210px}.search-wrap{flex-direction:column}.search-wrap button{width:100%}.form-grid{grid-template-columns:1fr}.modal{padding:20px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">طاهر <span>للسيارات</span></div>
+    <button class="menu-btn" id="openMenu" aria-label="فتح القائمة">☰</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">اختيارك الموثوق لعربيتك القادمة</div>
+      <h1>طاهر للسيارات</h1>
+      <p>اكتشف مجموعة من السيارات المتاحة للبيع، وقارن التفاصيل واختار العربية المناسبة ليك. تواصل معانا بسهولة لأي استفسار.</p>
+      <a class="gold-btn" href="#available">شوف السيارات المتاحة ←</a>
+    </div>
+  </section>
+
+  <main id="available">
+    <div class="section-head">
+      <div><h2>السيارات المتاحة</h2><p>تصفح أحدث السيارات المعروضة للبيع</p></div>
+    </div>
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="ابحث عن ماركة أو موديل أو سنة الصنع..." aria-label="ابحث عن سيارة" />
+      <button class="dark-btn" id="searchBtn">ابحث</button>
+    </div>
+    <div class="cars-grid" id="carsGrid">
+      <div class="empty">لسه مفيش سيارات مضافة. تابعنا عشان تشوف السيارات المتاحة قريباً.</div>
+    </div>
+  </main>
+
+  <footer>© <span id="year"></span> <strong>طاهر للسيارات</strong> — جميع الحقوق محفوظة</footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="side-menu" id="sideMenu" aria-label="القائمة الجانبية">
+    <div class="side-head"><strong>القائمة</strong><button class="close-btn" id="closeMenu" aria-label="إغلاق القائمة">×</button></div>
+    <a class="menu-item" id="sideCall" href="#"><span class="symbol">☎</span> اتصل بنا</a>
+    <a class="menu-item" id="sideWhatsApp" href="#" target="_blank" rel="noopener"><span class="symbol">◉</span> راسلنا على واتساب</a>
+    <button class="menu-item" id="openAdmin"><span class="symbol">⚙</span> لوحة الإدارة</button>
+    <p class="menu-note">للاستفسار عن أي سيارة، تواصل معانا من خلال الاتصال أو واتساب.</p>
+  </aside>
+
+  <div class="modal-wrap" id="loginModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <h2 id="loginTitle">دخول لوحة الإدارة</h2><p class="modal-sub">اكتب الرقم السري للمتابعة</p>
+      <div class="field"><label for="passcode">الرقم السري</label><input id="passcode" type="password" inputmode="numeric" maxlength="4" placeholder="••••" /></div>
+      <div class="error" id="loginError"></div>
+      <div class="modal-actions"><button class="dark-btn" id="loginBtn">دخول</button><button class="gold-btn" id="cancelLogin">إلغاء</button></div>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="adminModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <h2 id="adminTitle">إضافة سيارة جديدة</h2><p class="modal-sub">املأ بيانات السيارة، وبعد النشر هتظهر على الموقع.</p>
+      <form id="carForm">
+        <div class="field"><label for="carName">اسم السيارة والموديل *</label><input id="carName" required placeholder="مثال: تويوتا كورولا" /></div>
+        <div class="form-grid">
+          <div class="field"><label for="carPrice">السعر *</label><input id="carPrice" required placeholder="مثال: 850,000 جنيه" /></div>
+          <div class="field"><label for="carYear">سنة الصنع</label><input id="carYear" inputmode="numeric" placeholder="مثال: 2022" /></div>
+          <div class="field"><label for="carKm">الكيلومترات</label><input id="carKm" placeholder="مثال: 45,000 كم" /></div>
+          <div class="field"><label for="carGear">ناقل الحركة</label><select id="carGear"><option value="">اختار</option><option>أوتوماتيك</option><option>مانيوال</option></select></div>
+        </div>
+        <div class="field"><label for="carImage">صورة السيارة</label><input id="carImage" type="file" accept="image/*" /><div class="preview" id="imagePreview">معاينة صورة السيارة</div></div>
+        <div class="field"><label for="carDescription">تفاصيل إضافية</label><textarea id="carDescription" placeholder="اكتب حالة السيارة وأي تفاصيل مهمة..."></textarea></div>
+        <div class="modal-actions"><button class="gold-btn" type="submit">نشر السيارة</button><button class="dark-btn" type="button" id="cancelAdmin">إلغاء</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // غيّر بيانات التواصل من هنا عند تجهيز أرقامك.
+    const PHONE_NUMBER = ""; // مثال: 2010XXXXXXXX
+    const WHATSAPP_NUMBER = ""; // مثال: 2010XXXXXXXX بدون علامة +
+    const ADMIN_PASSCODE = "5544";
+    const STORAGE_KEY = "taherCarsListings";
+
+    const $ = (id) => document.getElementById(id);
+    let selectedImage = "";
+    let cars = loadCars();
+    $('year').textContent = new Date().getFullYear();
+
+    function loadCars(){
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch { return []; }
+    }
+    function saveCars(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(cars)); }
+    function phoneLink(){ return PHONE_NUMBER ? `tel:${PHONE_NUMBER}` : "#"; }
+    function whatsappLink(){ return WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}` : "#"; }
+    function updateContactLinks(){
+      $('sideCall').href = phoneLink(); $('sideWhatsApp').href = whatsappLink();
+      $('sideCall').onclick = (e) => { if(!PHONE_NUMBER){e.preventDefault(); alert('أضف رقم الهاتف في إعدادات الموقع أولاً.');} };
+      $('sideWhatsApp').onclick = (e) => { if(!WHATSAPP_NUMBER){e.preventDefault(); alert('أضف رقم واتساب في إعدادات الموقع أولاً.');} };
+    }
+    function escapeHtml(value){ return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function renderCars(query=""){
+      const normalized = query.trim().toLocaleLowerCase('ar');
+      const filtered = cars.filter(car => [car.name,car.price,car.year,car.km,car.gear,car.description].join(' ').toLocaleLowerCase('ar').includes(normalized));
+      const grid = $('carsGrid');
+      if(!filtered.length){ grid.innerHTML = `<div class="empty">${cars.length ? 'مفيش نتائج مطابقة لبحثك. جرّب كلمة تانية.' : 'لسه مفيش سيارات مضافة. تابعنا عشان تشوف السيارات المتاحة قريباً.'}</div>`; return; }
+      grid.innerHTML = filtered.map(car => `
+        <article class="car-card">
+          <div class="car-photo">${car.image ? `<img src="${car.image}" alt="${escapeHtml(car.name)}">` : 'صورة السيارة'}</div>
+          <div class="car-info">
+            <h3>${escapeHtml(car.name)}</h3><div class="price">${escapeHtml(car.price)}</div>
+            <div class="specs">${car.year ? `<span>سنة الصنع: ${escapeHtml(car.year)}</span>`:''}${car.km ? `<span>${escapeHtml(car.km)}</span>`:''}${car.gear ? `<span>${escapeHtml(car.gear)}</span>`:''}</div>
+            ${car.description ? `<p class="description">${escapeHtml(car.description)}</p>`:''}
+            <div class="card-actions"><a class="call-link" href="${PHONE_NUMBER ? `tel:${PHONE_NUMBER}` : '#'}" onclick="return contactAction(event,'phone')">اتصل بنا</a><a class="wa-link" href="${WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}` : '#'}" target="_blank" rel="noopener" onclick="return contactAction(event,'whatsapp')">راسلنا</a></div>
+          </div>
+        </article>`).join('');
+    }
+    window.contactAction = function(event,type){
+      const configured = type === 'phone' ? PHONE_NUMBER : WHATSAPP_NUMBER;
+      if(!configured){event.preventDefault();alert(type === 'phone' ? 'أضف رقم الهاتف في إعدادات الموقع أولاً.' : 'أضف رقم واتساب في إعدادات الموقع أولاً.');return false;}
+      return true;
+    };
+    function showMenu(){ $('sideMenu').classList.add('open'); $('overlay').classList.add('show'); }
+    function hideMenu(){ $('sideMenu').classList.remove('open'); $('overlay').classList.remove('show'); }
+    function showModal(id){ $(id).classList.add('show'); }
+    function hideModal(id){ $(id).classList.remove('show'); }
+
+    $('openMenu').onclick = showMenu; $('closeMenu').onclick = hideMenu; $('overlay').onclick = hideMenu;
+    $('openAdmin').onclick = () => { hideMenu(); $('passcode').value=''; $('loginError').textContent=''; showModal('loginModal'); setTimeout(()=>$('passcode').focus(),50); };
+    $('cancelLogin').onclick = () => hideModal('loginModal');
+    function login(){
+      if($('passcode').value === ADMIN_PASSCODE){ hideModal('loginModal'); showModal('adminModal'); }
+      else $('loginError').textContent = 'الرقم السري غير صحيح، حاول مرة تانية.';
+    }
+    $('loginBtn').onclick = login; $('passcode').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
+    $('cancelAdmin').onclick = () => hideModal('adminModal');
+    $('carImage').addEventListener('change', e=>{
+      const file=e.target.files[0]; selectedImage='';
+      if(!file){$('imagePreview').textContent='معاينة صورة السيارة';return;}
+      if(file.size > 3*1024*1024){alert('حجم الصورة كبير. اختار صورة أقل من 3 ميجابايت.');e.target.value='';$('imagePreview').textContent='معاينة صورة السيارة';return;}
+      const reader=new FileReader(); reader.onload=()=>{selectedImage=reader.result;$('imagePreview').innerHTML=`<img src="${selectedImage}" alt="معاينة الصورة">`;}; reader.readAsDataURL(file);
+    });
+    $('carForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const car={id:Date.now(),name:$('carName').value.trim(),price:$('carPrice').value.trim(),year:$('carYear').value.trim(),km:$('carKm').value.trim(),gear:$('carGear').value,description:$('carDescription').value.trim(),image:selectedImage};
+      cars.unshift(car);
+      try{saveCars();}catch(err){cars.shift();alert('مساحة التخزين ممتلئة. جرّب صورة أصغر.');return;}
+      renderCars($('searchInput').value); $('carForm').reset(); selectedImage=''; $('imagePreview').textContent='معاينة صورة السيارة'; hideModal('adminModal'); window.scrollTo({top:$('available').offsetTop-85,behavior:'smooth'});
+    });
+    $('searchBtn').onclick=()=>renderCars($('searchInput').value);
+    $('searchInput').addEventListener('input',()=>renderCars($('searchInput').value));
+    updateContactLinks(); renderCars();
+  </script>
+</body>
+</html>
