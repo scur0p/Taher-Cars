@@ -22,7 +22,7 @@
     .empty{background:white;border:1px dashed #cbd1d6;border-radius:14px;padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}
     footer{background:#101820;color:#d6dce1;text-align:center;padding:25px 15px;font-size:13px}footer strong{color:var(--gold)}
     .overlay{position:fixed;inset:0;background:#0008;z-index:9;opacity:0;visibility:hidden;transition:.25s}.overlay.show{opacity:1;visibility:visible}.side-menu{position:fixed;z-index:10;right:0;top:0;height:100dvh;width:min(330px,86vw);background:#fff;padding:25px;transform:translateX(105%);transition:.28s;box-shadow:-10px 0 35px #0002}.side-menu.open{transform:translateX(0)}.side-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.side-head strong{font-size:21px}.close-btn{background:#f0f2f3;border-radius:9px;width:38px;height:38px;font-size:23px}.menu-item{display:flex;align-items:center;gap:12px;padding:14px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700;width:100%;background:white;text-align:right;margin:5px 0}.menu-item:hover{background:#f4f5f6}.menu-item .symbol{font-size:19px;width:25px;text-align:center}.menu-note{font-size:12px;color:var(--muted);line-height:1.8;margin-top:25px}
-    .modal-wrap{position:fixed;inset:0;background:#10182099;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.modal-wrap.show{display:flex}.modal{background:white;width:min(620px,100%);max-height:92dvh;overflow:auto;border-radius:18px;padding:25px;box-shadow:0 20px 70px #0003}.modal h2{margin:0 0 6px}.modal-sub{color:var(--muted);font-size:13px;margin:0 0 20px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}.field label{font-weight:700;font-size:13px}.field input,.field textarea,.field select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;outline:none;background:white}.field textarea{min-height:85px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.preview{height:155px;background:#f1f3f4;border:1px dashed #cbd1d6;border-radius:10px;display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:13px}.preview img{width:100%;height:100%;object-fit:contain}.modal-actions{display:flex;gap:10px;margin-top:18px}.modal-actions button{flex:1}.error{color:#c0392b;font-size:13px;min-height:20px;margin:8px 0}
+    .modal-wrap{position:fixed;inset:0;background:#10182099;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.modal-wrap.show{display:flex}.modal{background:white;width:min(620px,100%);max-height:92dvh;overflow:auto;border-radius:18px;padding:25px;box-shadow:0 20px 70px #0003}.modal h2{margin:0 0 6px}.modal-sub{color:var(--muted);font-size:13px;margin:0 0 20px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}.field label{font-weight:700;font-size:13px}.field input,.field textarea,.field select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;outline:none;background:white}.field textarea{min-height:85px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.preview{height:155px;background:#f1f3f4;border:1px dashed #cbd1d6;border-radius:10px;display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:13px}.preview img{width:100%;height:100%;object-fit:contain}.modal-actions{display:flex;gap:10px;margin-top:18px}.modal-actions button{flex:1}.error{color:#c0392b;font-size:13px;min-height:20px;margin:8px 0}.admin-list{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}.admin-list h3{margin:0 0 12px;font-size:17px}.admin-car{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:12px;margin:9px 0;background:#fff}.admin-car img,.admin-thumb{width:66px;height:56px;border-radius:8px;object-fit:cover;background:#eef0f2;flex-shrink:0}.admin-car-info{min-width:0;flex:1}.admin-car-info strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.admin-car-info small{color:var(--muted)}.admin-car-actions{display:flex;gap:6px}.admin-car-actions button{padding:8px 10px;border-radius:8px;font-size:12px;font-weight:700}.edit-btn{background:#fff4dc;color:#805b18}.delete-btn{background:#fdeaea;color:#b52b2b}.admin-empty{padding:16px;border:1px dashed #cbd1d6;border-radius:10px;color:var(--muted);text-align:center;font-size:13px}
     @media(max-width:850px){.cars-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:580px){.topbar{height:66px;padding:0 5%}.brand{font-size:20px}.hero{min-height:300px}.hero-inner{padding:40px 0}.hero p{font-size:14px}.section-head{align-items:start;flex-direction:column}.cars-grid{grid-template-columns:1fr}.car-photo{height:210px}.search-wrap{flex-direction:column}.search-wrap button{width:100%}.form-grid{grid-template-columns:1fr}.modal{padding:20px}}
   </style>
@@ -77,7 +77,7 @@
 
   <div class="modal-wrap" id="adminModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-      <h2 id="adminTitle">إضافة سيارة جديدة</h2><p class="modal-sub">املأ بيانات السيارة، وبعد النشر هتظهر على الموقع.</p>
+      <h2 id="adminTitle">إدارة السيارات</h2><p class="modal-sub">أضف سيارة جديدة أو عدّل واحذف السيارات المنشورة على هذا المتصفح.</p>
       <form id="carForm">
         <div class="field"><label for="carName">اسم السيارة والموديل *</label><input id="carName" required placeholder="مثال: تويوتا كورولا" /></div>
         <div class="form-grid">
@@ -88,8 +88,9 @@
         </div>
         <div class="field"><label for="carImage">صورة السيارة</label><input id="carImage" type="file" accept="image/*" /><div class="preview" id="imagePreview">معاينة صورة السيارة</div></div>
         <div class="field"><label for="carDescription">تفاصيل إضافية</label><textarea id="carDescription" placeholder="اكتب حالة السيارة وأي تفاصيل مهمة..."></textarea></div>
-        <div class="modal-actions"><button class="gold-btn" type="submit">نشر السيارة</button><button class="dark-btn" type="button" id="cancelAdmin">إلغاء</button></div>
+        <div class="modal-actions"><button class="gold-btn" type="submit" id="saveCarBtn">نشر السيارة</button><button class="dark-btn" type="button" id="cancelEdit" style="display:none">إلغاء التعديل</button><button class="dark-btn" type="button" id="cancelAdmin">إغلاق</button></div>
       </form>
+      <section class="admin-list"><h3>السيارات المنشورة (<span id="adminCarCount">0</span>)</h3><div id="adminCarsList"></div></section>
     </div>
   </div>
 
@@ -102,6 +103,7 @@
 
     const $ = (id) => document.getElementById(id);
     let selectedImage = "";
+    let editingCarId = null;
     let cars = loadCars();
     $('year').textContent = new Date().getFullYear();
 
@@ -142,17 +144,35 @@
     function showMenu(){ $('sideMenu').classList.add('open'); $('overlay').classList.add('show'); }
     function hideMenu(){ $('sideMenu').classList.remove('open'); $('overlay').classList.remove('show'); }
     function showModal(id){ $(id).classList.add('show'); }
+    function resetCarForm(){ editingCarId=null; $('carForm').reset(); selectedImage=''; $('imagePreview').textContent='معاينة صورة السيارة'; $('adminTitle').textContent='إضافة سيارة جديدة'; $('saveCarBtn').textContent='نشر السيارة'; $('cancelEdit').style.display='none'; }
+    function renderAdminCars(){
+      $('adminCarCount').textContent=cars.length;
+      if(!cars.length){$('adminCarsList').innerHTML='<div class="admin-empty">لا توجد سيارات منشورة حتى الآن.</div>';return;}
+      $('adminCarsList').innerHTML=cars.map(car=>`<div class="admin-car">${car.image?`<img src="${car.image}" alt="">`:'<div class="admin-thumb"></div>'}<div class="admin-car-info"><strong>${escapeHtml(car.name)}</strong><small>${escapeHtml(car.price)}${car.year?' · '+escapeHtml(car.year):''}</small></div><div class="admin-car-actions"><button type="button" class="edit-btn" onclick="editCar(${Number(car.id)})">تعديل</button><button type="button" class="delete-btn" onclick="deleteCar(${Number(car.id)})">حذف</button></div></div>`).join('');
+    }
+    window.editCar=function(id){
+      const car=cars.find(item=>item.id===id); if(!car)return; editingCarId=id;
+      $('carName').value=car.name||''; $('carPrice').value=car.price||''; $('carYear').value=car.year||''; $('carKm').value=car.km||''; $('carGear').value=car.gear||''; $('carDescription').value=car.description||'';
+      selectedImage=car.image||''; $('imagePreview').innerHTML=selectedImage?`<img src="${selectedImage}" alt="معاينة الصورة">`:'معاينة صورة السيارة';
+      $('adminTitle').textContent='تعديل بيانات السيارة'; $('saveCarBtn').textContent='حفظ التعديلات'; $('cancelEdit').style.display='inline-flex'; $('adminModal').querySelector('.modal').scrollTo({top:0,behavior:'smooth'});
+    };
+    window.deleteCar=function(id){
+      const car=cars.find(item=>item.id===id); if(!car)return;
+      if(!confirm(`هل أنت متأكد من حذف ${car.name}؟`))return;
+      cars=cars.filter(item=>item.id!==id); saveCars(); renderCars($('searchInput').value); renderAdminCars(); if(editingCarId===id)resetCarForm();
+    };
     function hideModal(id){ $(id).classList.remove('show'); }
 
     $('openMenu').onclick = showMenu; $('closeMenu').onclick = hideMenu; $('overlay').onclick = hideMenu;
     $('openAdmin').onclick = () => { hideMenu(); $('passcode').value=''; $('loginError').textContent=''; showModal('loginModal'); setTimeout(()=>$('passcode').focus(),50); };
     $('cancelLogin').onclick = () => hideModal('loginModal');
     function login(){
-      if($('passcode').value === ADMIN_PASSCODE){ hideModal('loginModal'); showModal('adminModal'); }
+      if($('passcode').value === ADMIN_PASSCODE){ hideModal('loginModal'); resetCarForm(); renderAdminCars(); showModal('adminModal'); }
       else $('loginError').textContent = 'الرقم السري غير صحيح، حاول مرة تانية.';
     }
     $('loginBtn').onclick = login; $('passcode').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
-    $('cancelAdmin').onclick = () => hideModal('adminModal');
+    $('cancelAdmin').onclick = () => { hideModal('adminModal'); resetCarForm(); };
+    $('cancelEdit').onclick = resetCarForm;
     $('carImage').addEventListener('change', e=>{
       const file=e.target.files[0]; selectedImage='';
       if(!file){$('imagePreview').textContent='معاينة صورة السيارة';return;}
@@ -161,10 +181,12 @@
     });
     $('carForm').addEventListener('submit',e=>{
       e.preventDefault();
-      const car={id:Date.now(),name:$('carName').value.trim(),price:$('carPrice').value.trim(),year:$('carYear').value.trim(),km:$('carKm').value.trim(),gear:$('carGear').value,description:$('carDescription').value.trim(),image:selectedImage};
-      cars.unshift(car);
-      try{saveCars();}catch(err){cars.shift();alert('مساحة التخزين ممتلئة. جرّب صورة أصغر.');return;}
-      renderCars($('searchInput').value); $('carForm').reset(); selectedImage=''; $('imagePreview').textContent='معاينة صورة السيارة'; hideModal('adminModal'); window.scrollTo({top:$('available').offsetTop-85,behavior:'smooth'});
+      const wasEditing=editingCarId!==null;
+      const car={id:editingCarId ?? Date.now(),name:$('carName').value.trim(),price:$('carPrice').value.trim(),year:$('carYear').value.trim(),km:$('carKm').value.trim(),gear:$('carGear').value,description:$('carDescription').value.trim(),image:selectedImage};
+      const oldCars=cars.slice();
+      if(editingCarId!==null){cars=cars.map(item=>item.id===editingCarId?car:item);}else{cars.unshift(car);}
+      try{saveCars();}catch(err){cars=oldCars;alert('مساحة التخزين ممتلئة. جرّب صورة أصغر.');return;}
+      renderCars($('searchInput').value); renderAdminCars(); resetCarForm(); alert(wasEditing?'تم حفظ التعديلات.':'تم نشر السيارة.');
     });
     $('searchBtn').onclick=()=>renderCars($('searchInput').value);
     $('searchInput').addEventListener('input',()=>renderCars($('searchInput').value));
